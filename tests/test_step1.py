@@ -27,6 +27,18 @@ def test_load_responses_renames_and_drops_timestamp(tmp_path, fake_raw):
     assert df["q1"].tolist() == fake_raw["q1"].tolist()
 
 
+def test_load_responses_works_without_a_timestamp_column(tmp_path, fake_raw):
+    path = tmp_path / "survey.xlsx"
+    sheet = fake_raw.copy()
+    sheet.columns = [f"Question {i} with a long header" for i in range(1, 20)]
+    sheet.to_excel(path, index=False)
+
+    df = load_responses(path)
+
+    assert list(df.columns) == [f"q{i}" for i in range(1, 20)]
+    assert df["q1"].tolist() == fake_raw["q1"].tolist()
+
+
 def test_clean_responses_handles_quirks(fake_raw):
     df = fake_raw.head(10).copy()
     df[config.RATING_COLS] = df[config.RATING_COLS].astype(float)  # Excel stores ratings as floats

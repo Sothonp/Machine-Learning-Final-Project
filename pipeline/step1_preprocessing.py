@@ -6,8 +6,10 @@ from pipeline import config
 
 def load_responses(path):
     df = pd.read_excel(path)
-    df.columns = ["timestamp"] + [f"q{i}" for i in range(1, 20)]
-    return df.drop(columns="timestamp")
+    if df.shape[1] == 20:                # the sheet may or may not have the Timestamp column first
+        df = df.iloc[:, 1:]
+    df.columns = [f"q{i}" for i in range(1, 20)]
+    return df
 
 
 def clean_responses(df, verbose=False):
