@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model not ready</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow">IT Track Recommender</p>
+    <h1>The model is not ready yet</h1>
+    <p class="intro">The recommender needs to be trained before it can make suggestions.</p>
+  </header>
+  <div class="errors" role="alert">
+    <p>{{ message }}</p>
+  </div>
+  <a class="button" href="/">Back to the questions</a>
+</main>
+</body>
+</html>
